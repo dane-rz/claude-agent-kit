@@ -1,6 +1,6 @@
 # Personal Claude Code agent kit
 
-A set of 10 subagents and 15 slash-command skills for one person working on one project. It
+A set of 10 subagents and 16 slash-command skills for one person working on one project. It
 supports a document-first workflow (requirements, design, plan, build, verify, review) without
 tying you to a language, framework or hosting tool. Every skill checks its agent's report against
 the files, diff or test output before it reports back to you.
@@ -25,6 +25,7 @@ Side paths:
 - `/revise` works through review feedback on any document (a `/review` report, pasted text or
   PR comments).
 - `/quick` makes a small change with tests and no documents or work folder.
+- `/commit` groups uncommitted changes into Conventional Commits for your approval.
 
 ## Skills
 
@@ -45,6 +46,7 @@ Side paths:
 | `/finalize <RFC-ID>` | CI-equivalent build, lint and full tests; state completeness; drafts the PR description | verifier (gate mode) |
 | `/quick <change> [--commit] [--log]` | Small change (about five files, no new abstraction or migration) with tests | executor (quick mode) |
 | `/review-panel [PR link \| PR number \| branch]` | Lens-isolated panel (overengineering, correctness, conventions, logic) sized to the diff, then integration and skeptic passes; also re-reviews, up to three rounds | general-purpose or project expert agents, one per lens |
+| `/commit [paths or note]` | Groups changes into logical commits with Conventional Commits messages, shows them for approval, then commits; pushes only on request, after a dry run | none (done directly) |
 
 Use `/review` for small diffs and documents, and `/review-panel` for large or risky changes and
 re-reviews.
